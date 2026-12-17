@@ -10,6 +10,9 @@ clean: ## Clean the project using cargo
 build: ## Build the project using cargo
 	cargo build
 
+release: ## Build the project in release mode using cargo
+	cargo build --release
+
 lint: ## Lint the project using cargo
 	@rustup component add clippy 2> /dev/null
 	cargo clippy
