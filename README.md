@@ -1,62 +1,77 @@
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://github.com/codespaces/new?hide_repo_select=true&ref=main&repo=665539593)
+# Reading Files in Rust
 
-# Rust template
+This lab project demonstrates how to read a text file and print it line by line using Rust's standard library. It was created for the [Rust Fundamentals Coursera course](https://www.coursera.org/learn/rust-fundamentals/home/welcome).
 
-_This template repository is part of a 4-week Rust course, [start on week 1 here](https://github.com/alfredodeza/rust-setup) if you want to learn more about Rust!_
+## Features
 
-This Rust template is meant to help you get quickly started with a new project. It is [Codespaces enabled](https://docs.github.com/en/codespaces/overview) and it is pre-configured with useful extensions like the [Rust Analyzer](https://marketplace.visualstudio.com/items?itemName=rust-lang.rust-analyzer&WT.mc_id=academic-0000-alfredodeza) and [GitHub Copilot](https://docs.github.com/en/copilot/quickstart)
+- Accepts a file path as a command-line argument
+- Opens and reads the file with `BufReader`
+- Prints each line to standard output
+- Reports missing files, permission errors, and other file-open failures
 
-This repository is configured as a GitHub Template, so that you can start fresh with a new repository without carrying the history and commits of this repository. To get started you can click on the "Use this template" green button, or follow this [link directly](https://github.com/alfredodeza/rust-template/generate)
+## Prerequisites
 
-This is the Rust template used as part of the [Rust Bootcamp](https://s.deza.pe/zjo). There are 4 weeks in total:
+- Rust and Cargo (stable)
 
-- [week 1](https://github.com/alfredodeza/rust-setup) 
-- [week 2](https://github.com/alfredodeza/rust-fundamentals)
-- [week 3](https://github.com/alfredodeza/rust-structs-types-enums/)
-- [week 4](https://github.com/alfredodeza/applied-rust)
-- [Rust Template](https://github.com/alfredodeza/rust-template) 👈 You are here!
-  
-
-🚀 **Watch the Video course**
-
-[![O'Reilly](https://learning.oreilly.com/covers/urn:orm:video:28080717VIDEOPAIML/400w/)](https://s.deza.pe/zjo "Rust Bootcamp")
-
-## Get started
-
-To get started with this template, once you've [generated the repository](https://github.com/alfredodeza/rust-template/generate), run the following `cargo` command (replace my-project with the name of your project):
+Verify your installation:
 
 ```bash
-cargo init --name my-project .
+rustc --version
+cargo --version
 ```
 
-This will initialize the project with the name you provided. You can now start editing the `src/main.rs` file and start building your project.
+## Build
 
-## Make changes
+Build the project in debug mode:
 
-Make changes to this repository so that it reflects your own project. Start by updating the license which is currently set to MIT. You can do this by editing the `LICENSE` file. You can also update the `README.md` file to reflect a descriptiton of your own project.
+```bash
+make build
+```
 
-## GitHub Actions
+Build an optimized executable:
 
-This template comes with a GitHub Actions workflow that will run on every push to the repository. The workflow will run `cargo build` and `cargo test` to make sure that your project builds and that all tests pass. You can find the workflow file in `.github/workflows/rust.yml`
+```bash
+make release
+```
 
-## GitHub Codespaces
+The executables are written to `target/debug/reading-files` and `target/release/reading-files`.
 
-This template is [Codespaces enabled](https://docs.github.com/en/codespaces/overview). This means that you can start a new Codespace from this repository and start working on your project right away. To do this, click on the green "Code" button and select "Open with Codespaces". This will start a new Codespace for you and you can start editing the `src/main.rs` file right away.
+## Usage
 
-## Resources
+Pass the path to a text file when running the program:
 
-This template repository is part of a 4-week Rust course, [start on week 1 here](https://github.com/alfredodeza/rust-setup) if you want to learn more about Rust!
+```bash
+cargo run <file-path>
+```
 
-**O'Reilly Courses**
+For example:
 
-- [DevOps command-line tools in Python and Rust](https://learning.oreilly.com/videos/devops-command-line-tools/28037639VIDEOPAIML/)
+```bash
+cargo run Cargo.toml
+```
 
-**Coursera Courses**
+You can also run the built executable directly:
 
-- [MLOps Machine Learning Operations Specialization](https://www.coursera.org/specializations/mlops-machine-learning-duke)
-- [Linux and Bash for Data Engineering](https://www.coursera.org/learn/linux-and-bash-for-data-engineering-duke)
-- [Open Source Platforms for MLOps](https://www.coursera.org/learn/open-source-platforms-duke)
-- [Python Essentials for MLOps](https://www.coursera.org/learn/python-essentials-mlops-duke)
-- [Web Applications and Command-Line tools for Data Engineering](https://www.coursera.org/learn/web-app-command-line-tools-for-data-engineering-duke)
-- [Python and Pandas for Data Engineering](https://www.coursera.org/learn/python-and-pandas-for-data-engineering-duke)
-- [Scripting with Python and SQL for Data Engineering](https://www.coursera.org/learn/scripting-with-python-sql-for-data-engineering-duke)
+```bash
+./target/debug/reading-files Cargo.toml
+```
+
+If no file path is provided, the program exits with a request for a file path.
+
+## Development Commands
+
+The Makefile provides shortcuts for common Cargo tasks:
+
+```bash
+make build
+make release
+make lint
+make fmt
+make clean
+```
+
+Format source code with:
+
+```bash
+cargo fmt
+```
