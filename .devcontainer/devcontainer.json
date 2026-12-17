@@ -9,7 +9,9 @@
 			"extensions": [
 				"rust-lang.rust-analyzer",
 				"vadimcn.vscode-lldb",
-				"GitHub.copilot-nightly"
+				"GitHub.copilot-nightly",
+				"github.vscode-github-actions",
+				"fill-labs.dependi"
 			]
 		}
 	},
