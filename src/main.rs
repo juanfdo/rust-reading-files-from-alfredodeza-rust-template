@@ -1,11 +1,19 @@
 use std::fs::File;
 use std::io::{BufRead, BufReader};
+use std::env;
 
 fn main() {
-    let file = match File::open("file_to_read.txt") {
+    let args: Vec<String> = env::args().collect();
+    if args.len() < 2 {
+        panic!("Please provide a file path as an argument.");
+    }
+    let file_path = &args[1];
+
+    let file = match File::open(file_path) {
         Ok(file) => file,
         Err(error) => match error.kind() {
             std::io::ErrorKind::NotFound => panic!("File not found: {}", error),
+            std::io::ErrorKind::PermissionDenied => panic!("Permission denied: {}", error),
             _ => panic!("Error opening file: {}", error)
         }
     };
